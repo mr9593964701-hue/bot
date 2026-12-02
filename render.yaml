@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: telegram-api-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: BOT_USERNAME
+        sync: false
+      - key: API_BASE
+        value: http://hydpox.co.network/api/v1
+      - key: API_KEY
+        value: P0K4
+      - key: DB_PATH
+        value: /opt/render/project/src/bot_data.sqlite
+      - key: PORT
+        value: 8080
